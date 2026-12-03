@@ -39,7 +39,7 @@ function drawSmile(x, y) {
 }
 
 let planets;
-tinfunction setup() {
+function setup() {
   createCanvas(windowWidth, windowHeight);
   cx = width / 2;
   cy = height / 2;
