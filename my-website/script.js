@@ -153,6 +153,9 @@ favoriteButtons.forEach(function(button) {
 });
 
 function updateFavorites() {
+    if (!favoritesList) return;
+
+
     favoritesList.innerHTML = "";
 
     if (favorites.length === 0) {
