@@ -51,11 +51,38 @@ section {
 }
 
 h2 {
-    color:#243447;
+    color:black;
 }
 
 img {
     max-width: 100%;
     height: auto;
 
+}
+
+body.dark-mode {
+    background-color: #18212b;
+    color: #f4f4f4;
+}
+
+body.dark-mode header {
+    background-color: #101820;
+}
+
+body.dark-mode section {
+    background-color: #263442;
+}
+
+body.dark-mode h2 {
+    color: #ffffff;
+}
+
+body.compact-mode main {
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+body.compact-mode section {
+    padding: 12px;
+    margin-bottom: 10px;
 }
