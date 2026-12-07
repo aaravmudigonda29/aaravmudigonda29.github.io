@@ -125,3 +125,53 @@ systemTheme.addEventListener("change", function() {
 
 loadSettings();
 applySystemTheme();
+
+let favorites = [];
+let favoriteButtons = document.querySelectorAll(".favoriteButton");
+let favoritesList = document.getElementById("favoritesList");
+let savedFavorites = localStorage.getItem("favoriteProjects");
+
+if (savedFavorites) {
+    favorites = JSON.parse(savedFavorites);
+}
+
+favoriteButtons.forEach(function(button) {
+    button.addEventListener("click", function() {
+        let project = button.dataset.project;
+
+        if (favorites.includes(project)) {
+            favorites = favorites.filter(function(item) {
+                return item !== project;
+            });
+        } else {
+            favorites.push(project);
+        }
+
+        localStorage.setItem("favoriteProjects", JSON.stringify(favorites));
+        updateFavorites();
+    });
+});
+
+function updateFavorites() {
+    favoritesList.innerHTML = "";
+
+    if (favorites.length === 0) {
+        favoritesList.innerHTML = "<li> No favorites added yet </li>"
+    }
+
+    for (let project of favorites){
+    let item = document.createElement("li");
+    item.textContent = project;
+    favoritesList.appendChild(item);
+    }
+
+    favoriteButtons.forEach(function(button) {
+        if (favorites.includes(button.dataset.project)) {
+            button.textContent = "Remove from favorites"
+        } else {
+            button.textContent = "Add to favorites"
+        }
+    });
+}
+
+updateFavorites();
