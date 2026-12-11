@@ -93,6 +93,7 @@ if (document.getElementById("themeSelect")) {
         settings.reset();
 
         applySettings(settings);
+        applySystemTheme();
         saveSettings();
 
     });

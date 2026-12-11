@@ -171,3 +171,7 @@ body.dark-mode .interest-card h3 {
     margin-top: 8px;
     text-align: center;
 }
+
+body.dark-mode .attribution {
+    color: #cccccc;
+}
